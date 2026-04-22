@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Summary</title>
+</head>
+
+<body>
+
+<h2>Order Summary</h2>
+
+<p id="output"></p>
+
+<script>
+
+// GET COOKIE
+function getCookie(name) {
+  let cookies = document.cookie.split(";");
+  for (let i = 0; i < cookies.length; i++) {
+    let parts = cookies[i].trim().split("=");
+    if (parts[0] == name) {
+      return parts[1];
+    }
+  }
+  return "";
+}
+
+// GET DATA
+let name = getCookie("customername");
+let variant = localStorage.getItem("variant");
+let quantity = localStorage.getItem("quantity");
+let pickup = localStorage.getItem("pickup");
+let address = localStorage.getItem("address");
+
+if (variant == null) {
+  document.getElementById("output").innerHTML = "No order found";
+} else {
+
+  let parts = variant.split("|");
+  let product = parts[0];
+  let price = parts[1];
+
+  let total = price * quantity;
+
+  let result = "";
+  result += "Customer Name: " + name + "<br>";
+  result += "Product: " + product + "<br>";
+  result += "Quantity: " + quantity + "<br>";
+  result += "Total Amount: PHP " + total + "<br>";
+  result += "Pickup Method: " + pickup + "<br>";
+
+  if (pickup == "Delivery") {
+    result += "Address: " + address + "<br>";
+  }
+
+  result += "<br><b>Thank you for your order!</b>";
+
+  document.getElementById("output").innerHTML = result;
+}
+
+</script>
+
+</body>
+</html>
